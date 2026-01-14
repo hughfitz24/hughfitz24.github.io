@@ -1,75 +1,69 @@
-# Systems Engineer Portfolio
+# Minimal Blog
 
-A modern, terminal-themed portfolio website showcasing systems engineering skills, projects, and experience.
+A simple, terminal-inspired blog built with static HTML, shared CSS, and a tiny Python build script.
 
-## Features
+## What This Repo Contains
 
-- 🖥️ Terminal-inspired design with authentic CLI aesthetics
-- 📱 Fully responsive layout for all devices
-- ⚡ Smooth animations and interactions
-- 🎨 Modern CSS with custom properties
-- 🧠 Pure vanilla JavaScript (no frameworks)
-- 🚀 Optimized for GitHub Pages
+- `index.html`: Root page with a minimal post list and intro.
+- `style.css`: Shared dark, terminal-like theme for all pages.
+- `blog/`: Blog source and generated pages.
+  - `posts/`: Markdown source files for posts.
+  - `build.py`: Python script that turns markdown posts into HTML.
+  - `index.html`: Generated blog index (when posts exist).
 
-## Sections
+## Writing Posts
 
-- **Hero**: Introduction with animated terminal
-- **About**: Background and interests
-- **Skills**: Technical capabilities organized by category
-- **Experience**: Work history and internships
-- **Projects**: Featured projects with tech stacks
-- **Contact**: Get in touch information
+1. Create a new markdown file in `blog/posts/`, for example `my-first-post.md`.
+2. Add YAML-style frontmatter at the top:
+
+   ```markdown
+   ---
+   title: My First Post
+   description: Short one-line summary.
+   date: 2025-12-06
+   tags: dev, platform, notes
+   slug: my-first-post
+   ---
+
+   Your markdown content starts here.
+   ```
+
+3. Save the file; repeat for additional posts.
+
+## Building the Blog
+
+From the repo root:
+
+```bash
+pip install markdown
+python blog/build.py
+```
+
+This will:
+
+- Generate one HTML file per post in `blog/` (e.g. `blog/my-first-post.html`).
+- Regenerate `blog/index.html` with a list of all posts.
 
 ## Deployment
 
-This portfolio is designed to work seamlessly with GitHub Pages:
+This site is static and works well with GitHub Pages or any static host:
 
-1. Fork or clone this repository
-2. Customize the content in `index.html`:
-   - Update personal information
-   - Add your projects and experience
-   - Replace contact details
-   - Update project links
-3. Enable GitHub Pages in repository settings
-4. Your portfolio will be live at `https://yourusername.github.io/portfolio`
+1. Push this repo to GitHub.
+2. Enable GitHub Pages for the `main` branch (or `/docs` if you move files).
+3. Your site will be available at `https://<username>.github.io/portfolio` (or the repo name you choose).
 
-## Customization
+## Customizing the Look
 
-### Personal Information
-- Update the title, name, and description in the hero section
-- Modify the about section with your background
-- Add your real contact information
-
-### Projects
-- Replace the example projects with your own
-- Update GitHub links and demo URLs
-- Modify technology stacks and descriptions
-
-### Styling
-- Colors are defined as CSS custom properties in `:root`
-- Easy to modify the terminal theme colors
-- Responsive breakpoints can be adjusted in media queries
+- Edit `style.css` to adjust colors, spacing, or typography.
+- Header/nav/footer are shared between `index.html` and generated blog pages via the templates in `blog/build.py`.
+- Keep CSS simple and low-level for the intended terminal-like aesthetic.
 
 ## Tech Stack
 
-- HTML5
-- CSS3 (with custom properties and animations)
-- Vanilla JavaScript
-- Google Fonts (JetBrains Mono, Ubuntu Mono)
-
-## Browser Support
-
-- Modern browsers (Chrome, Firefox, Safari, Edge)
-- Mobile browsers
-- Graceful degradation for older browsers
-
-## Performance
-
-- Minimal dependencies (only Google Fonts)
-- Optimized animations
-- Semantic HTML structure
-- Efficient CSS selectors
+- HTML/CSS only at runtime (no JS required).
+- Python 3 for the build step.
+- `markdown` Python package for converting `.md` to HTML.
 
 ## License
 
-MIT License - feel free to use this template for your own portfolio!
+MIT License – feel free to use and adapt.

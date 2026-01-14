@@ -113,3 +113,6 @@ playwright-report/
 # Deployment
 .vercel/
 .netlify/
+
+# CV File
+cv.tex
